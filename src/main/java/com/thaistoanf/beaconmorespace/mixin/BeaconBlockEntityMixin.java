@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BeaconBlockEntity.class)
 public abstract class BeaconBlockEntityMixin implements BeaconRangeAccess {
 	@Unique
-	private static final String PAYMENT_TIER_KEY = "PaymentTier";
+	private static final String beaconmorespace$PAYMENT_TIER_KEY = "PaymentTier";
 
 	@Unique
 	private int beaconmorespace$paymentTier = PaymentTier.IRON.index();
@@ -59,14 +59,14 @@ public abstract class BeaconBlockEntityMixin implements BeaconRangeAccess {
 	// Persistence
 	// ---------------------------------------------------------------------------------------------
 
-	@Inject(method = "loadAdditional", at = @At("TAIL"))
+	@Inject(method = "loadAdditional(Lnet/minecraft/world/level/storage/ValueInput;)V", at = @At("TAIL"))
 	private void beaconmorespace$readPaymentTier(ValueInput view, CallbackInfo ci) {
-		this.beaconmorespace$paymentTier = PaymentTier.byIndex(view.getIntOr(PAYMENT_TIER_KEY, PaymentTier.IRON.index())).index();
+		this.beaconmorespace$paymentTier = PaymentTier.byIndex(view.getIntOr(beaconmorespace$PAYMENT_TIER_KEY, PaymentTier.IRON.index())).index();
 	}
 
-	@Inject(method = "saveAdditional", at = @At("TAIL"))
+	@Inject(method = "saveAdditional(Lnet/minecraft/world/level/storage/ValueOutput;)V", at = @At("TAIL"))
 	private void beaconmorespace$writePaymentTier(ValueOutput view, CallbackInfo ci) {
-		view.putInt(PAYMENT_TIER_KEY, this.beaconmorespace$paymentTier);
+		view.putInt(beaconmorespace$PAYMENT_TIER_KEY, this.beaconmorespace$paymentTier);
 	}
 
 	// ---------------------------------------------------------------------------------------------
@@ -74,7 +74,11 @@ public abstract class BeaconBlockEntityMixin implements BeaconRangeAccess {
 	// The vanilla box logic (inflate(d) on X/Y/Z, then expandTowards upwards by the world height) is kept.
 	// ---------------------------------------------------------------------------------------------
 
-	@ModifyVariable(method = "applyEffects", at = @At("STORE"), ordinal = 0)
+	@ModifyVariable(
+			method = "applyEffects(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;ILnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;)V",
+			at = @At("STORE"),
+			ordinal = 0
+	)
 	private static double beaconmorespace$addBonusRange(
 			double radius,
 			@Local(argsOnly = true) Level world,
@@ -88,7 +92,7 @@ public abstract class BeaconBlockEntityMixin implements BeaconRangeAccess {
 	// ---------------------------------------------------------------------------------------------
 
 	@ModifyArg(
-			method = "createMenu",
+			method = "createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu;",
 			at = @At(
 					value = "INVOKE",
 					target = "Lnet/minecraft/world/inventory/BeaconMenu;<init>(ILnet/minecraft/world/Container;Lnet/minecraft/world/inventory/ContainerData;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V"

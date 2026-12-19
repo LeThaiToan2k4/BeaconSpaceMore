@@ -5,8 +5,10 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
+def resolvedArchivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"
+
 base {
-    archivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"
+    archivesName = resolvedArchivesName
 }
 
 repositories {
@@ -39,9 +41,9 @@ java {
 }
 
 jar {
-    inputs.property "archivesName", project.base.archivesName
+    inputs.property "archivesName", resolvedArchivesName
 
     from("LICENSE") {
-        rename { "${it}_${inputs.properties.archivesName}" }
+        rename { "${it}_${resolvedArchivesName}" }
     }
 }

@@ -54,7 +54,7 @@ public abstract class BeaconScreenHandlerMixin implements BeaconScreenHandlerAcc
 	 * available to inspect.
 	 */
 	@Inject(
-			method = "updateEffects",
+			method = "updateEffects(Ljava/util/Optional;Ljava/util/Optional;)Z",
 			at = @At(
 					value = "INVOKE",
 					target = "Lnet/minecraft/world/inventory/BeaconMenu$PaymentSlot;remove(I)Lnet/minecraft/world/item/ItemStack;"

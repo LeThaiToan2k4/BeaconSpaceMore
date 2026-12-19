@@ -20,14 +20,14 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
 		super(handler, inventory, title);
 	}
 
-	@Inject(method = "extractLabels", at = @At("TAIL"))
-	private void beaconmorespace$drawRangeIndicator(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, CallbackInfo ci) {
+	@Inject(method = "extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("TAIL"))
+	private void beaconmorespace$drawRangeIndicator(@NonNull GuiGraphicsExtractor context, CallbackInfo ci) {
 		BeaconRangeHud.drawForeground(context, this.font, this.menu);
 	}
 
 	@Override
-	public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(context, mouseX, mouseY, deltaTicks);
-		BeaconRangeHud.drawTooltip(context, this.font, this.menu, this.leftPos, this.topPos, mouseX, mouseY);
+	public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
+		super.extractRenderState(context);
+		BeaconRangeHud.drawTooltip(context, this.font, this.menu, this.leftPos, this.topPos, context.mouseX(), context.mouseY());
 	}
 }
